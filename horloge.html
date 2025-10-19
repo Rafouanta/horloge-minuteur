@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horloge / Minuteur / Chronomètre</title>
+    <link rel="stylesheet" href="horloge.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Horloge / Minuteur / Chronomètre</h1>
+            <p>Une application complète pour gérer le temps</p>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="clock">Horloge</div>
+            <div class="tab" data-tab="timer">Minuteur</div>
+            <div class="tab" data-tab="stopwatch">Chronomètre</div>
+        </div>
+        
+        <div class="content">
+            <!-- Horloge -->
+            <div id="clock-content">
+                <div class="clock-display" id="clock-time">00:00:00</div>
+            </div>
+            
+            <!-- Minuteur -->
+            <div id="timer-content" class="hidden">
+                <div class="timer-inputs">
+                    <div class="input-group">
+                        <label for="hours">Heures</label>
+                        <input type="number" id="hours" min="0" max="99" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="minutes">Minutes</label>
+                        <input type="number" id="minutes" min="0" max="59" value="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="seconds">Secondes</label>
+                        <input type="number" id="seconds" min="0" max="59" value="0">
+                    </div>
+                </div>
+                
+                <div class="clock-display" id="timer-display">00:00:00</div>
+                
+                <div class="timer-controls">
+                    <button class="btn btn-primary" id="timer-start">Démarrer</button>
+                    <button class="btn btn-secondary" id="timer-pause">Pause</button>
+                    <button class="btn btn-tertiary" id="timer-reset">Réinitialiser</button>
+                </div>
+            </div>
+            
+            <!-- Chronomètre -->
+            <div id="stopwatch-content" class="hidden">
+                <div class="stopwatch-display" id="stopwatch-time">00:00:00:00</div>
+                
+                <div class="timer-controls">
+                    <button class="btn btn-primary" id="stopwatch-start">Démarrer</button>
+                    <button class="btn btn-secondary" id="stopwatch-pause">Pause</button>
+                    <button class="btn btn-tertiary" id="stopwatch-reset">Réinitialiser</button>
+                    <button class="btn" id="stopwatch-lap">Tour</button>
+                </div>
+                
+                <div class="laps" id="laps-container">
+                    <!-- Les tours seront ajoutés ici -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">Temps écoulé !</div>
+    <script src="horloge.js"></script>
+    </body>
+</html>
